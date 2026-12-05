@@ -28,7 +28,7 @@ public class Main {
 
     private static String required(String prompt) {
         String value = read(prompt);
-        if (value == "")
+        if (value.length() == 0)
             throw new IllegalArgumentException("A value is required");
         return value;
     }
@@ -98,6 +98,7 @@ public class Main {
             System.out.println(list.retrieve().toString());
             if (list.last())
                 break;
+            System.out.println("----------------------------------------");
             list.findNext();
         }
     }

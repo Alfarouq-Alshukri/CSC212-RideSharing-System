@@ -1,10 +1,12 @@
 public class DriverList implements IDriverList {
 
     private LinkedList<IDriver> drivers;
+    private int size;
     private final PersonNameIndex names = new PersonNameIndex();
 
     public DriverList() {
         drivers = new LinkedList<IDriver>();
+        size = 0;
     }
 
     public boolean add(IDriver driver) {
@@ -37,6 +39,7 @@ public class DriverList implements IDriverList {
             }
         }
         names.add(driver);
+        size++;
         return true;
     }
 
@@ -151,6 +154,7 @@ public class DriverList implements IDriverList {
             if (driver.getId() == driverId) {
                 names.remove(driver);
                 drivers.remove();
+                size--;
                 return true;
             }
             if (driver.getId() > driverId) {
@@ -173,6 +177,7 @@ public class DriverList implements IDriverList {
             if (driver.getVehiclePlate().equals(vehiclePlate)) {
                 names.remove(driver);
                 drivers.remove();
+                size--;
                 return true;
             }
             if (drivers.last()) {
@@ -194,6 +199,7 @@ public class DriverList implements IDriverList {
                 boolean wasLast = drivers.last();
                 names.remove(driver);
                 drivers.remove();
+                size--;
                 count++;
                 if (wasLast || drivers.empty()) {
                     break;
@@ -220,6 +226,7 @@ public class DriverList implements IDriverList {
                 boolean wasLast = drivers.last();
                 names.remove(driver);
                 drivers.remove();
+                size--;
                 count++;
                 if (wasLast || drivers.empty()) {
                     break;
@@ -235,18 +242,6 @@ public class DriverList implements IDriverList {
     }
 
     public int size() {
-        if (drivers.empty()) {
-            return 0;
-        }
-        int count = 0;
-        drivers.findFirst();
-        while (true) {
-            count++;
-            if (drivers.last()) {
-                break;
-            }
-            drivers.findNext();
-        }
-        return count;
+        return size;
     }
 }
